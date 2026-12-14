@@ -1,0 +1,1231 @@
+<!doctype html>\n<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+
+<style>
+      :root {
+        --paper-cream: #F5E8C8;
+        --forest-green: #244C36;
+        --poster-yellow: #F2C94C;
+        --bubblegum-pink: #E98B9A;
+        --tangerine: #E97842;
+        --denim-blue: #8BA6D9;
+        --ink-black: #25251F;
+        --warm-grey: #D8CFB9;
+        --off-white: #FFFAED;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 20px 16px 40px;
+        background-color: var(--paper-cream);
+        background-image:
+          radial-gradient(var(--warm-grey) 1.25px, transparent 1.25px),
+          radial-gradient(rgba(37, 37, 31, 0.06) 1px, transparent 1px);
+        background-size: 22px 22px, 11px 11px;
+        background-position: 0 0, 11px 11px;
+        color: var(--ink-black);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+       
+      .zine-card {
+        background: var(--off-white);
+        border: 2.5px solid var(--ink-black);
+        box-shadow: 5px 5px 0 var(--ink-black);
+        overflow: hidden;
+      }
+
+       
+      .portal-banner {
+        border-radius: 18px 8px 22px 12px;
+        position: relative;
+      }
+
+      .banner-top-bar {
+        background: var(--forest-green);
+        color: var(--off-white);
+        padding: 8px 18px;
+        border-bottom: 2.5px solid var(--ink-black);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+      }
+
+      .banner-top-tag {
+        background: var(--tangerine);
+        color: var(--ink-black);
+        padding: 2px 10px;
+        border: 2px solid var(--ink-black);
+        border-radius: 999px;
+        font-size: 11px;
+        transform: rotate(1.5deg);
+      }
+
+      .banner-body {
+        padding: 18px 22px 18px;
+        text-align: center;
+      }
+
+      .doodle-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .doodle-svg {
+        width: 116px;
+        height: 18px;
+        display: block;
+      }
+
+      .portal-title {
+        margin: 0 0 8px;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: clamp(24px, 4.5vw, 32px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+        color: var(--ink-black);
+      }
+
+      .portal-title-sub {
+        display: block;
+        margin-top: 4px;
+        font-size: clamp(17px, 3.2vw, 21px);
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+
+      .portal-subtitle {
+        margin: 0 auto 12px;
+        max-width: 560px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-black);
+      }
+
+      .view-only-badge {
+        display: inline-block;
+        padding: 5px 14px;
+        background: var(--bubblegum-pink);
+        color: var(--ink-black);
+        border: 2px solid var(--ink-black);
+        border-radius: 10px 16px 12px 14px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        transform: rotate(-1.4deg);
+      }
+
+       
+      .nav-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: var(--off-white);
+        color: var(--ink-black);
+        border: 2.5px solid var(--ink-black);
+        border-radius: 12px 9px 14px 10px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+      }
+
+      .nav-tab:hover,
+      .nav-tab:focus-visible {
+        transform: translate(1px, 1px);
+        box-shadow: 2px 2px 0 var(--ink-black);
+        outline: 2px solid var(--forest-green);
+        outline-offset: 2px;
+      }
+
+      .nav-tab.is-active {
+        background: var(--poster-yellow);
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink-black);
+      }
+
+      .nav-count {
+        display: inline-block;
+        padding: 1px 7px;
+        background: var(--forest-green);
+        color: var(--off-white);
+        border: 1.5px solid var(--ink-black);
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .view-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .view-panel[hidden] {
+        display: none;
+      }
+
+       
+      .event-info-card {
+        padding: 16px 20px;
+        border-radius: 12px 20px 10px 18px;
+      }
+
+      .event-meta {
+        margin: 0 0 12px;
+        padding: 10px 14px;
+        background: var(--paper-cream);
+        border: 2px dashed var(--ink-black);
+        border-left: 6px solid var(--forest-green);
+        border-radius: 8px 14px 10px 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-black);
+      }
+
+      .event-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 15px;
+        background: var(--poster-yellow);
+        color: var(--ink-black);
+        border: 2.5px solid var(--ink-black);
+        border-radius: 12px 8px 14px 10px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+
+      .cta-btn:hover,
+      .cta-btn:focus-visible {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink-black);
+        outline: 2px solid var(--forest-green);
+        outline-offset: 2px;
+      }
+
+      .cta-btn-alt {
+        background: var(--denim-blue);
+      }
+
+       
+      .timeline-section {
+        padding: 12px 18px;
+        border-radius: 20px 10px 16px 12px;
+      }
+
+      .timeline-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .timeline-heading {
+        margin: 0;
+        display: inline-block;
+        padding: 4px 11px;
+        background: var(--tangerine);
+        color: var(--ink-black);
+        border: 2px solid var(--ink-black);
+        border-radius: 10px 14px 10px 8px;
+        box-shadow: 2px 2px 0 var(--ink-black);
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 0.2px;
+        transform: rotate(-1deg);
+      }
+
+      .timeline-note {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--forest-green);
+      }
+
+      .timeline-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .timeline-item {
+        font-size: 13px;
+        line-height: 1.35;
+        color: var(--ink-black);
+      }
+
+      .timeline-item strong {
+        color: var(--forest-green);
+        font-weight: 800;
+      }
+
+       
+      .lineup-card {
+        border-radius: 14px 20px 16px 10px;
+      }
+
+      .header {
+        background: var(--forest-green);
+        color: var(--off-white);
+        padding: 18px 22px;
+        border-bottom: 2.5px solid var(--ink-black);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .header h1,
+      .header h2 {
+        margin: 0 0 4px;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: clamp(20px, 4vw, 25px);
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        color: var(--off-white);
+      }
+
+      .header p {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--paper-cream);
+      }
+
+      .event-id-sticker {
+        display: inline-block;
+        padding: 5px 12px;
+        background: var(--poster-yellow);
+        color: var(--ink-black);
+        border: 2px solid var(--ink-black);
+        border-radius: 8px 14px 10px 12px;
+        font-family: ui-monospace, "Courier New", monospace;
+        font-size: 13px;
+        font-weight: 800;
+        transform: rotate(2deg);
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        text-align: left;
+        padding: 12px 18px;
+        background: var(--warm-grey);
+        border-bottom: 2px solid var(--ink-black);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--ink-black);
+      }
+
+      td {
+        padding: 13px 18px;
+        border-top: 1.5px dashed var(--warm-grey);
+        font-size: 15px;
+        color: var(--ink-black);
+        vertical-align: middle;
+      }
+
+      tr:nth-child(even) td {
+        background: rgba(245, 232, 200, 0.32);
+      }
+
+      tbody tr.slot-open td {
+        background: #B9E2C6;
+      }
+
+      tbody tr.slot-open .slot-badge {
+        background: var(--poster-yellow);
+      }
+
+      tbody tr.slot-open .performer-name {
+        color: var(--forest-green);
+      }
+
+      .slot {
+        white-space: nowrap;
+      }
+
+      .slot-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        background: var(--denim-blue);
+        color: var(--ink-black);
+        border: 1.5px solid var(--ink-black);
+        border-radius: 8px 12px 9px 11px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .performer-name {
+        font-weight: 700;
+      }
+
+      .empty {
+        padding: 36px 24px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--ink-black);
+      }
+
+       
+      .archive-index-card {
+        padding: 16px 20px;
+        border-radius: 16px 12px 20px 10px;
+      }
+
+      .archive-index-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .archive-index-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .archive-index-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        background: var(--paper-cream);
+        border: 2px solid var(--ink-black);
+        border-radius: 10px 14px 8px 12px;
+        color: var(--ink-black);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: transform 0.12s ease, background-color 0.12s ease;
+      }
+
+      .archive-index-link:hover,
+      .archive-index-link:focus-visible {
+        background: var(--poster-yellow);
+        transform: translate(2px, 0);
+        outline: 2px solid var(--forest-green);
+        outline-offset: 2px;
+      }
+
+      .archive-stats-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .stat-pill {
+        display: inline-block;
+        padding: 2px 9px;
+        border: 1.5px solid var(--ink-black);
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .stat-pill-attended {
+        background: #B9E2C6;
+      }
+
+      .stat-pill-noshow {
+        background: var(--bubblegum-pink);
+      }
+
+      .archive-event-card {
+        border-radius: 14px 20px 16px 10px;
+      }
+
+      .archive-summary-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 18px;
+        background: var(--paper-cream);
+        border-bottom: 2px dashed var(--ink-black);
+      }
+
+      .back-to-index-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        background: var(--off-white);
+        color: var(--ink-black);
+        border: 2px solid var(--ink-black);
+        border-radius: 8px 12px 9px 11px;
+        box-shadow: 2px 2px 0 var(--ink-black);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+      }
+
+      .back-to-index-btn:hover,
+      .back-to-index-btn:focus-visible {
+        background: var(--poster-yellow);
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--ink-black);
+        outline: 2px solid var(--forest-green);
+        outline-offset: 2px;
+      }
+
+      .archive-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .archive-col {
+        padding: 16px 18px;
+      }
+
+      .archive-col + .archive-col {
+        border-left: 2px dashed var(--warm-grey);
+      }
+
+      .archive-col-title {
+        margin: 0 0 10px;
+        display: inline-block;
+        padding: 3px 10px;
+        border: 2px solid var(--ink-black);
+        border-radius: 8px 12px 9px 11px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+
+      .archive-col-title.attended {
+        background: #B9E2C6;
+      }
+
+      .archive-col-title.noshow {
+        background: var(--bubblegum-pink);
+      }
+
+      .poet-chip-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .poet-chip-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 10px;
+        background: rgba(245, 232, 200, 0.45);
+        border: 1.5px solid var(--ink-black);
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .poet-slot-tag {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 7px;
+        background: var(--denim-blue);
+        border: 1.5px solid var(--ink-black);
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+
+      .archive-empty-note {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #5C5B52;
+      }
+
+       
+      .policy-card {
+        border-radius: 16px 10px 20px 12px;
+      }
+
+      .policy-body {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .policy-callout {
+        padding: 12px 15px;
+        background: var(--poster-yellow);
+        border: 2px solid var(--ink-black);
+        border-radius: 10px 14px 8px 12px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .policy-callout-title {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .policy-list {
+        margin: 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .policy-tactical-box {
+        padding: 14px 16px;
+        background: var(--paper-cream);
+        border: 2px dashed var(--ink-black);
+        border-left: 6px solid var(--tangerine);
+        border-radius: 8px 14px 10px 6px;
+      }
+
+      .policy-tactical-box p {
+        margin: 0 0 8px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .policy-tactical-box p:last-child {
+        margin: 10px 0 0;
+      }
+
+      .policy-disclaimer {
+        padding: 10px 14px;
+        background: rgba(233, 139, 154, 0.25);
+        border: 2px solid var(--ink-black);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-black);
+      }
+
+       
+      .about-card {
+        border-radius: 16px 12px 18px 10px;
+      }
+
+      .about-body {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .about-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .about-section-heading {
+        margin: 0;
+        display: inline-block;
+        align-self: flex-start;
+        padding: 4px 12px;
+        background: var(--poster-yellow);
+        color: var(--ink-black);
+        border: 2px solid var(--ink-black);
+        border-radius: 10px 14px 9px 11px;
+        box-shadow: 2px 2px 0 var(--ink-black);
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .about-section-heading.accent-pink {
+        background: var(--bubblegum-pink);
+      }
+
+      .about-section-heading.accent-blue {
+        background: var(--denim-blue);
+      }
+
+      .about-copy {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-black);
+      }
+
+      .about-lead {
+        margin: 0;
+        padding: 12px 15px;
+        background: var(--paper-cream);
+        border: 2px dashed var(--ink-black);
+        border-left: 6px solid var(--forest-green);
+        border-radius: 8px 14px 10px 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-black);
+      }
+
+      .about-contact-box {
+        padding: 14px 16px;
+        background: var(--paper-cream);
+        border: 2px solid var(--ink-black);
+        border-radius: 12px 16px 10px 14px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .zine-footer {
+        text-align: center;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--forest-green);
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 14px 12px 32px;
+        }
+        .banner-body,
+        .event-info-card,
+        .header,
+        .archive-index-card,
+        .policy-body,
+        .about-body {
+          padding: 14px 14px;
+        }
+        .timeline-section {
+          padding: 12px 14px;
+        }
+        th,
+        td {
+          padding: 11px 12px;
+          font-size: 14px;
+        }
+        .cta-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .archive-columns {
+          grid-template-columns: 1fr;
+        }
+        .archive-col + .archive-col {
+          border-left: none;
+          border-top: 2px dashed var(--warm-grey);
+        }
+      }
+    </style>
+<title>Bullock Cart Poetry | Live Lineup</title><meta content="width=device-width, initial-scale=1" name="viewport"/><style>.mirror-refresh-stamp{max-width:760px;margin:10px auto 0;text-align:center;font:11px/1.4 sans-serif;color:#625d50;opacity:.8}</style></head>
+<body>
+<div class="container">
+<section class="zine-card portal-banner">
+<div class="banner-top-bar">
+<span>🌾 Bullock Cart Poetry Club</span>
+<span class="banner-top-tag">Every Thursday • Zoom</span>
+</div>
+<div class="banner-body">
+<div aria-hidden="true" class="doodle-row">
+<svg class="doodle-svg" fill="none" viewbox="0 0 132 22">
+<path d="M4 14 Q 18 4, 32 14 T 60 14 T 88 14 T 116 14" stroke="#244C36" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M122 5 L124 10 L129 11 L125 14 L126 19 L122 16 L118 19 L119 14 L115 11 L120 10 Z" fill="#F2C94C" stroke="#25251F" stroke-width="1.5"></path>
+</svg>
+</div>
+<h2 class="portal-title">Bullock Cart Poetry<span class="portal-title-sub">Online Open Mic Dashboard</span></h2>
+<p class="portal-subtitle">The Open Mic Line-up &amp; Slots for the Weekly Open Mic that happens every Thursday on Zoom.</p>
+<span class="view-only-badge">📌 VIEW-ONLY LIVE DASHBOARD</span>
+</div>
+</section>
+<nav aria-label="Dashboard sections" class="nav-bar">
+<button class="nav-tab is-active" data-tab="live" type="button">
+          🎙️ Live Lineup
+        </button>
+<button class="nav-tab" data-tab="archive" type="button">
+          📚 Past Events Archive
+          <span class="nav-count">1</span>
+</button>
+<button class="nav-tab" data-tab="policy" type="button">
+          📜 Star &amp; Poop Policy
+        </button>
+<button class="nav-tab" data-tab="about" type="button">
+          📖 About
+        </button>
+</nav><div class="view-panel" id="view-live" zautoescz="">
+<section class="zine-card event-info-card">
+<p class="event-meta">
+<strong>📅 Date &amp; Time:</strong> Thu, 17 Dec 2026 · 9:00 PM – 10:30 PM IST<br/>
+<strong>🎙️ Platform:</strong> Online Video Call
+          </p>
+<div class="event-actions">
+<a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSerSA6fh6CjwdwSfLi5-3dkqWDNprLOKPe9um6H5eYx1HPjGw/viewform" rel="noopener noreferrer" target="_blank">
+              ✉️ Register for Calendar Invite &amp; Mailing List
+            </a>
+<a class="cta-btn cta-btn-alt" href="https://chat.whatsapp.com/H6loSp511yx8mEmnh1Uii8" rel="noopener noreferrer" target="_blank">
+              💬 Join WhatsApp Group to Reserve a Slot
+            </a>
+</div>
+</section>
+<section class="zine-card timeline-section">
+<div class="timeline-header-row">
+<h3 class="timeline-heading">🕒 Event Timeline</h3>
+<span class="timeline-note">All times IST</span>
+</div>
+<ul class="timeline-list">
+<li class="timeline-item"><strong>8:45 PM – Call Begins:</strong> Join &amp; Chill (Soundcheck and informal greeting)</li>
+<li class="timeline-item"><strong>9:00 PM – Welcome:</strong> Introduction, housekeeping rules, and host opening remarks</li>
+<li class="timeline-item"><strong>9:05 PM – Opening Poem:</strong> Feature performance by host / guest reader</li>
+<li class="timeline-item"><strong>9:10 PM – Open Mic (Part 1):</strong> First round of scheduled performer readings</li>
+<li class="timeline-item"><strong>9:50 PM – Intermission:</strong> 5-Minute Break</li>
+<li class="timeline-item"><strong>9:55 PM – Open Mic (Part 2):</strong> Second round of scheduled performer readings</li>
+<li class="timeline-item"><strong>10:30 PM – Closing:</strong> Wrap-up, final applause, and call closed</li>
+</ul>
+</section>
+<section class="zine-card lineup-card">
+<div class="header">
+<div>
+<h1>Lineup Thursday Open Mic #2 – Thu, 17 Dec 2026</h1>
+<p>All 15 performer slots &amp; first 5 waitlist spots shown below — grab any open spot!</p>
+</div>
+<span class="event-id-sticker">BCP-002</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Performer</th>
+<th>Star Power</th>
+<th>Poop Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 1</span></td>
+<td class="performer-name">Safeer Bhola</td>
+<td>—</td>
+<td>💩</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 2</span></td>
+<td class="performer-name">Chandrakant Redican</td>
+<td>—</td>
+<td>💩</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 3</span></td>
+<td class="performer-name">Sneha Bapat</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 4</span></td>
+<td class="performer-name">Sonali Rasal</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 5</span></td>
+<td class="performer-name">Dhruva Burande</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 6</span></td>
+<td class="performer-name">Arjun Solanke</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 7</span></td>
+<td class="performer-name">Anurag Divakar</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 8</span></td>
+<td class="performer-name">Preeta Bhuyan</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 9</span></td>
+<td class="performer-name">Vikrant Hatwalne</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 10</span></td>
+<td class="performer-name">Dishant M</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 11</span></td>
+<td class="performer-name">Nidhi Loya</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 12</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Performer 13</span></td>
+<td class="performer-name">Udbhav Varma</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 14</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 15</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="">
+<td class="slot"><span class="slot-badge">Waitlist 1</span></td>
+<td class="performer-name">Shreeya Acharya</td>
+<td>⭐</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 2</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 3</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 4</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 5</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div><div class="view-panel" hidden="" id="view-archive" zautoescz="">
+<section class="zine-card archive-index-card" id="archive-index">
+<div class="archive-index-header">
+<h3 class="timeline-heading">🗂️ Previous Events Index</h3>
+<span class="timeline-note">1 Event</span>
+</div>
+<ul class="archive-index-list">
+<li>
+<a class="archive-index-link" data-scroll-target="archive-BCP-001" href="#archive-BCP-001">
+<span><strong>Thursday Open Mic #1</strong> · Thu, 10 Dec 2026</span>
+<span class="archive-stats-row">
+<span class="stat-pill stat-pill-attended">✓ 15 Attended</span>
+<span class="stat-pill stat-pill-noshow">✕ 4 No-Shows</span>
+</span>
+</a>
+</li>
+</ul>
+</section>
+<section class="zine-card archive-event-card" id="archive-BCP-001">
+<div class="header">
+<div>
+<h2>Thursday Open Mic #1</h2>
+<p>Thu, 10 Dec 2026 • Open Mic</p>
+</div>
+<span class="event-id-sticker">BCP-001</span>
+</div>
+<div class="archive-summary-bar">
+<span class="archive-stats-row">
+<span class="stat-pill stat-pill-attended">✓ 15 Attended</span>
+<span class="stat-pill stat-pill-noshow">✕ 4 No-Shows</span>
+</span>
+<button class="back-to-index-btn" data-scroll-target="archive-index" type="button">
+                  ↑ Back to index
+                </button>
+</div>
+<div class="archive-columns">
+<div class="archive-col">
+<h3 class="archive-col-title attended">⭐ Attended (15)</h3>
+<ul class="poet-chip-list">
+<li class="poet-chip-item">
+<span>Shreeya Acharya</span>
+<span class="poet-slot-tag">Performer 1</span>
+</li>
+<li class="poet-chip-item">
+<span>Sonali Rasal</span>
+<span class="poet-slot-tag">Performer 2</span>
+</li>
+<li class="poet-chip-item">
+<span>KC Vlaine</span>
+<span class="poet-slot-tag">Performer 3</span>
+</li>
+<li class="poet-chip-item">
+<span>Vikrant Hatwalne</span>
+<span class="poet-slot-tag">Performer 5</span>
+</li>
+<li class="poet-chip-item">
+<span>Priyam Redican</span>
+<span class="poet-slot-tag">Performer 6</span>
+</li>
+<li class="poet-chip-item">
+<span>Akul Anandur</span>
+<span class="poet-slot-tag">Performer 7</span>
+</li>
+<li class="poet-chip-item">
+<span>Sneha Bapat</span>
+<span class="poet-slot-tag">Performer 10</span>
+</li>
+<li class="poet-chip-item">
+<span>Nidhi Loya</span>
+<span class="poet-slot-tag">Performer 11</span>
+</li>
+<li class="poet-chip-item">
+<span>Udbhav Varma</span>
+<span class="poet-slot-tag">Performer 12</span>
+</li>
+<li class="poet-chip-item">
+<span>Dhruva Burande</span>
+<span class="poet-slot-tag">Performer 13</span>
+</li>
+<li class="poet-chip-item">
+<span>Arijit Bardhan</span>
+<span class="poet-slot-tag">Performer 14</span>
+</li>
+<li class="poet-chip-item">
+<span>Dishant M</span>
+<span class="poet-slot-tag">Performer 15</span>
+</li>
+<li class="poet-chip-item">
+<span>Anurag Divakar</span>
+<span class="poet-slot-tag">Waitlist 1</span>
+</li>
+<li class="poet-chip-item">
+<span>Shradha Rawat</span>
+<span class="poet-slot-tag">Waitlist 2</span>
+</li>
+<li class="poet-chip-item">
+<span>Arjun Solanke</span>
+<span class="poet-slot-tag">Waitlist 3</span>
+</li>
+</ul>
+</div>
+<div class="archive-col">
+<h3 class="archive-col-title noshow">💩 No-Shows (4)</h3>
+<ul class="poet-chip-list">
+<li class="poet-chip-item">
+<span>Shailendra Pathak</span>
+<span class="poet-slot-tag">Performer 4</span>
+</li>
+<li class="poet-chip-item">
+<span>Safeer Bhola</span>
+<span class="poet-slot-tag">Performer 8</span>
+</li>
+<li class="poet-chip-item">
+<span>Ilina Sinha</span>
+<span class="poet-slot-tag">Performer 9</span>
+</li>
+<li class="poet-chip-item">
+<span>Chandrakant Redican</span>
+<span class="poet-slot-tag">Waitlist 4</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</div><div class="view-panel" hidden="" id="view-policy" zautoescz="">
+<section class="zine-card policy-card">
+<div class="header">
+<div>
+<h2>THE STAR COUNT AND POOP INDEX POLICY!</h2>
+<p>A small update to the attendance policy!</p>
+</div>
+<span class="event-id-sticker">⭐ &amp; 💩</span>
+</div>
+<div class="policy-body">
+<ul class="policy-list">
+<li>If you check the document, you'll notice that the black spot has been replaced with a poop emoji 💩.</li>
+<li>The poop emoji will remain next to your name as a permanent reminder of ghosting the open mic.</li>
+<li>And since I didn't perform either, I get one too. Fair is fair.</li>
+</ul>
+<div class="policy-callout">
+<span class="policy-callout-title">REGISTRATIONS FOR NEXT THURSDAY'S OPEN MIC ARE NOW OPEN!</span>
+              Join the WhatsApp group and DM Chandakant to book your slot.
+            </div>
+<div class="event-actions">
+<a class="cta-btn cta-btn-alt" href="https://chat.whatsapp.com/H6loSp511yx8mEmnh1Uii8" rel="noopener noreferrer" target="_blank">
+                💬 Join WhatsApp Group to Reserve a Slot
+              </a>
+</div>
+<ul class="policy-list">
+<li>⭐ Poets with stars get to CHOOSE their preferred performance slot. Your stars will get carried forward.</li>
+<li>Newcomers and poets without stars will be allocated slots on a first-come, first-served basis.</li>
+<li>If any slots remain unfilled, everyone below moves up one spot.</li>
+</ul>
+<div class="policy-tactical-box">
+<p>So here's the tactical move for starred poets:</p>
+<ol class="policy-list">
+<li>Book your preferred slot quickly.</li>
+<li>Call your friends and get them to book the remaining slots.</li>
+<li>Increase your chances of performing exactly when you want!</li>
+</ol>
+<p>A little strategy never hurts anyone. Happy booking! 😈</p>
+</div>
+<div class="policy-disclaimer">
+<strong>Disclaimer:</strong> This policy is subject to change in the future, it is fun, do not take it too seriously but rules will be enforced strictly, go with it, you will enjoy yourself.
+            </div>
+</div>
+</section>
+</div><div class="view-panel" hidden="" id="view-about" zautoescz="">
+<section class="zine-card about-card">
+<div class="header">
+<div>
+<h2>ABOUT BULLOCK CART POETRY</h2>
+<p>Independent, community-led poetry club • Thursdays at 9 PM</p>
+</div>
+<span class="event-id-sticker">🌾 EST. CLUB</span>
+</div>
+<div class="about-body">
+<div class="about-section">
+<p class="about-lead">Bullock Cart Poetry is an independent, community-led poetry club built around a simple idea: poetry is better when it is shared.</p>
+<p class="about-copy">We bring poets and poetry lovers together to write, read, listen, experiment and celebrate the spoken and written word. Whether you are a seasoned performer, an occasional writer or someone who has never shared a poem aloud, there is a place for you here.</p>
+</div>
+<div class="about-section">
+<h3 class="about-section-heading">🎙️ Our Weekly Open Mic</h3>
+<p class="about-copy">At the heart of Bullock Cart Poetry is our free online poetry open mic, every Thursday at 9 PM.</p>
+<p class="about-copy">It is a space to share your original poems, try out new material, revisit old favourites and listen to the work of others. We welcome different languages, styles, genres and approaches to poetry.</p>
+<p class="about-copy">You don't need to be published, experienced or particularly confident. You just need a poem and the willingness to share it.</p>
+</div>
+<div class="about-section">
+<h3 class="about-section-heading accent-pink">🤝 Our Community</h3>
+<p class="about-copy">We believe in making poetry accessible, participatory and fun. Bullock Cart Poetry is about building connections beyond the performance — a community where people encourage one another, exchange ideas and keep creating.</p>
+<p class="about-copy">No gatekeeping. No competition for literary credentials. Just a bunch of people who believe poetry deserves a space in everyday life.</p>
+</div>
+<div class="about-contact-box">
+<h3 class="about-section-heading accent-blue">✉️ Get in Touch</h3>
+<p class="about-copy">Have a question, want to perform or simply want to be part of the community? We'd love to hear from you.</p>
+<div class="event-actions">
+<a class="cta-btn" href="mailto:bullockcartpoetry@gmail.com">
+                  ✉️ Email: bullockcartpoetry@gmail.com
+                </a>
+<a class="cta-btn cta-btn-alt" href="https://www.instagram.com/bullockcartpoetry" rel="noopener noreferrer" target="_blank">
+                  📷 Instagram: @bullockcartpoetry
+                </a>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+
+
+
+<footer class="zine-footer">
+        ✂️ Printed &amp; pinned for the Bullock Cart Poetry community • Keep your verses sharp ✨
+      </footer><p class="mirror-refresh-stamp">Public mirror refreshed: 2026-12-14 16:39:40 UTC</p>
+</div>
+
+<script>(() => {
+              const buttons = [...document.querySelectorAll('.nav-tab[data-tab]')];
+              const panels = [...document.querySelectorAll('.view-panel[id^="view-"]')];
+              function show(tab) {
+                panels.forEach(p => p.hidden = p.id !== 'view-' + tab);
+                buttons.forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
+              }
+              buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+              show('live');
+            })();</script></body></html>
