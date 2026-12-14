@@ -176,6 +176,9 @@ async def build(url):
             })();"""
             soup.body.append(js)
 
+            html = str(soup)
+            if not re.match(r"\s*<!doctype", html, re.I):
+                html = "<!doctype html>\n" + html
             return html
         finally:
             await context.close()
