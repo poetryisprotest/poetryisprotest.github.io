@@ -4,7 +4,6 @@ import argparse
 import asyncio
 import re
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -177,17 +176,6 @@ async def build(url):
             })();"""
             soup.body.append(js)
 
-            stamp = soup.new_tag("p")
-            stamp["class"] = ["mirror-refresh-stamp"]
-            stamp.string = "Public mirror refreshed: " + datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-            footer = soup.select_one(".zine-footer")
-            (footer.insert_after if footer else soup.body.append)(stamp)
-            stamp_style = soup.new_tag("style")
-            stamp_style.string = ".mirror-refresh-stamp{max-width:760px;margin:10px auto 0;text-align:center;font:11px/1.4 sans-serif;color:#625d50;opacity:.8}"
-            soup.head.append(stamp_style)
-            html = str(soup)
-            if not re.match(r"\s*<!doctype", html, re.I):
-                html = "<!doctype html>\n" + html
             return html
         finally:
             await context.close()
