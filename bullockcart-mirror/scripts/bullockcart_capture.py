@@ -172,6 +172,14 @@ async def build(url):
                 buttons.forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
               }
               buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+              document.addEventListener('click', event => {
+                const trigger = event.target.closest('[data-scroll-target]');
+                if (!trigger) return;
+                const target = document.getElementById(trigger.dataset.scrollTarget);
+                if (!target) return;
+                event.preventDefault();
+                target.scrollIntoView({behavior: 'smooth', block: 'start'});
+              });
               show('live');
             })();"""
             soup.body.append(js)
