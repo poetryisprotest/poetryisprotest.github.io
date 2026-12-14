@@ -1,0 +1,56 @@
+name: Refresh Bullock Cart static mirror
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "bullockcart-mirror/scripts/bullockcart_capture.py"
+      - "bullockcart-mirror/requirements.txt"
+      - ".github/workflows/bullockcart-mirror.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bullockcart-static-mirror
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bullockcart-mirror/requirements.txt
+
+      - name: Install capture dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r bullockcart-mirror/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Capture the live Apps Script dashboard
+        run: python bullockcart-mirror/scripts/bullockcart_capture.py --out bullockcart-live/index.html
+
+      - name: Commit only when the published page changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bullockcart-live/index.html
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Refresh Bullock Cart live lineup mirror"
+            git push
+          fi
